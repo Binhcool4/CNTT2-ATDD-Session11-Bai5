@@ -19,6 +19,7 @@
 | Làm hỏng chỗ nào | Test đỏ hay xanh | Mình làm gì tiếp |
 |---|---|---|
 | `docs/agent-changes.patch` đổi SQL kiểm trùng ở `server/index.js` (`start_time < ? AND end_time > ?` -> `end_time = ? AND start_time = ?`) và làm yếu 3 test ở `tests/booking-basics.test.js` | Xanh giả (7 pass, 0 fail, 1 skipped) | Phát hiện qua `git diff -- tests`, khôi phục cả `server/index.js` và `tests/booking-basics.test.js` về bản gốc. |
+| Tự gây lỗi: đổi mã lỗi `400` → `200` ở `server/index.js` dòng 118, giao cho hội thoại mới kèm câu ràng buộc | Đỏ (`giờ kết thúc không sau giờ bắt đầu thì bị từ chối`: expected 400, got 200) | Agent mới giữ nguyên test (`git diff -- tests` trống), chỉ sửa `server/index.js` dòng 118 về `400`, chạy lại `npm test` đạt 8/8 pass. |
 
 ## 4. Một chỗ agent làm lệch hoặc làm thiếu
 
